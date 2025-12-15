@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jashchar - Creative Excellence</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(164,210,51,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: bgMove 20s linear infinite;
+        }
+
+        @keyframes bgMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(20, 20, 20, 0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(164,210,51,0.2);
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 2rem;
+            box-shadow: 0 8px 40px rgba(164,210,51,0.3);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .logo {
+            background: linear-gradient(135deg, #e63946, #c41e29);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.7rem;
+            margin-right: 0.5rem;
+            box-shadow: 0 5px 20px rgba(230,57,70,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff !important;
+            margin: 0 1.5rem;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #a4d233, #7fa329);
+            transition: width 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #a4d233 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+            height: 100%;
+        }
+
+        .hero-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .slide-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .hero-content {
+            max-width: 50%;
+            padding: 3rem;
+            z-index: 2;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            animation: fadeIn 1s ease-out 0.5s both;
+            line-height: 1;
+        }
+
+        .price-tag {
+            font-size: 6rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 4px 4px 15px rgba(0,0,0,0.6);
+            animation: fadeIn 1s ease-out 0.7s both;
+            display: inline-block;
+        }
+
+        .currency {
+            font-size: 4rem;
+            vertical-align: top;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+            margin-top: 1rem;
+            font-weight: 500;
+            animation: fadeIn 1s ease-out 0.9s both;
+        }
+
+        .badge-10years {
+            position: absolute;
+            top: 30px;
+            right: 45%;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #a52a2a;
+            box-shadow: 0 8px 30px rgba(255,215,0,0.6);
+            z-index: 10;
+            animation: pulse 2s infinite, rotate 20s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .badge-10years .years {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #1a1a1a;
+        }
+
+        .badge-10years .text {
+            font-size: 0.8rem;
+            color: #a52a2a;
+            font-weight: 700;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 40%;
+            height: 80%;
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        .hero-image img,
+        .hero-image svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .dot:hover {
+            background: rgba(255,255,255,0.6);
+            transform: scale(1.2);
+        }
+
+        .dot.active {
+            background: #a4d233;
+            border-color: #a4d233;
+            transform: scale(1.3);
+            box-shadow: 0 0 15px #a4d233;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            position: relative;
+        }
+
+        .services-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #a4d233, transparent);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #a4d233);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #bbb;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 100%);
+            border-radius: 25px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(164,210,51,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #a4d233;
+            box-shadow: 0 20px 60px rgba(164,210,51,0.3);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .service-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover .service-image::after {
+            left: 100%;
+        }
+
+        .service-image img,
+        .service-image svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover .service-image img,
+        .service-card:hover .service-image svg {
+            transform: scale(1.1);
+        }
+
+        .service-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .service-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #a4d233, #7fa329);
+            color: #1a1a1a;
+            border: none;
+            padding: 1rem;
+            border-radius: 15px;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .service-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .service-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(164,210,51,0.4);
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 6rem 2rem;
+            background: #0a0a0a;
+            position: relative;
+        }
+
+        .team-intro {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .team-quote {
+            font-size: 1.5rem;
+            color: #bbb;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .team-quote::before,
+        .team-quote::after {
+            content: '"';
+            font-size: 4rem;
+            color: #a4d233;
+            position: absolute;
+        }
+
+        .team-quote::before {
+            top: 0;
+            left: 0;
+        }
+
+        .team-quote::after {
+            bottom: 0;
+            right: 0;
+        }
+
+        .team-member {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: center;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .team-member:nth-child(1) { animation-delay: 0.1s; }
+        .team-member:nth-child(2) { animation-delay: 0.2s; }
+        .team-member:nth-child(3) { animation-delay: 0.3s; }
+        .team-member:nth-child(4) { animation-delay: 0.4s; }
+
+        .member-photo {
+            width: 220px;
+            height: 220px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid #a4d233;
+            flex-shrink: 0;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(164,210,51,0.3);
+            transition: all 0.4s;
+        }
+
+        .member-photo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(164,210,51,0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .team-member:hover .member-photo {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(164,210,51,0.5);
+        }
+
+        .team-member:hover .member-photo::after {
+            opacity: 1;
+        }
+
+        .member-photo img,
+        .member-photo svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-info {
+            background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+            padding: 2.5rem;
+            border-radius: 20px;
+            flex-grow: 1;
+            border: 1px solid rgba(164,210,51,0.2);
+            transition: all 0.4s;
+        }
+
+        .team-member:hover .member-info {
+            background: linear-gradient(135deg, #2b2b2b, #1a1a1a);
+            border-color: #a4d233;
+            box-shadow: 0 10px 40px rgba(164,210,51,0.2);
+        }
+
+        .member-name {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4a9eff, #6bb5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            color: #6bb5ff;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #a4d233, #7fa329);
+            padding: 4rem;
+            border-radius: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(164,210,51,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: bgMove 30s linear infinite;
+        }
+
+        .contact-form h2 {
+            color: #1a1a1a;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-form > p {
+            color: #2b2b2b;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-control {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-bottom: 3px solid rgba(26,26,26,0.3);
+            border-radius: 10px 10px 0 0;
+            color: #1a1a1a;
+            padding: 1.2rem 1rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-control:focus {
+            background: rgba(255,255,255,0.3);
+            border-bottom-color: #1a1a1a;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            color: #1a1a1a;
+            transform: translateY(-2px);
+        }
+
+        .form-control::placeholder {
+            color: #555;
+            font-weight: 500;
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            border-radius: 10px;
+            border: 3px solid rgba(26,26,26,0.3);
+        }
+
+        textarea.form-control:focus {
+            border-color: #1a1a1a;
+        }
+
+        .submit-btn {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 1.2rem 4rem;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: #2b2b2b;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .submit-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Branches Section */
+        .branches-section {
+            padding: 6rem 2rem;
+            background: #0a0a0a;
+        }
+
+        .branch-card {
+            background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
+            padding: 3.5rem;
+            border-radius: 30px;
+            text-align: center;
+            border: 3px solid #a4d233;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(164,210,51,0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .branch-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #a4d233, #7fa329, #a4d233);
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .branch-card:hover::before {
+            opacity: 1;
+            animation: rotate 4s linear infinite;
+        }
+
+        .branch-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, #a4d233);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .branch-info {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #ddd;
+        }
+
+        .branch-info strong {
+            color: #a4d233;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #333;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #a4d233, #7fa329, #a4d233);
+        }
+
+        .footer-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #495057;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, #a4d233, #7fa329);
+            color: #fff;
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 10px 25px rgba(164,210,51,0.4);
+        }
+
+        .footer-section h5 {
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+            font-size: 1.3rem;
+        }
+
+        .footer-link {
+            color: #666;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: #a4d233;
+            transform: translateX(5px);
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #a4d233, #7fa329);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(164,210,51,0.5);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(164,210,51,0.7);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                max-width: 100%;
+                padding: 2rem;
+            }
+            
+            .hero-image {
+                display: none;
+            }
+
+            .badge-10years {
+                right: 10%;
+                width: 100px;
+                height: 100px;
+            }
+
+            .team-member {
+                flex-direction: column;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .price-tag {
+                font-size: 4rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .contact-form h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <div class="logo">JASH<br>CHAR</div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#branches">Branches</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Slider -->
+    <section class="hero-section">
+        <div class="badge-10years">
+            <div class="years">10</div>
+            <div class="text">YEARS</div>
+            <div class="text">2015-2025</div>
+        </div>
+        <div class="hero-slider" id="heroSlider">
+            <!-- Slide 1 -->
+            <div class="hero-slide slide-1">
+                <div class="hero-content">
+                    <div class="hero-subtitle">BOOK ONLINE</div>
+                    <div class="hero-title">ID CARD</div>
+                    <div class="price-tag"><span class="currency">₹</span>49</div>
+                    <p class="hero-description">
+                        WITH LANYARD - FUSSING CARD - LOCK HOLDER - HOLDER FITTING
+                    </p>
+                </div>
+                <div class="hero-image">
+                    <svg width="300" height="400" viewBox="0 0 300 400">
+                        <defs>
+                            <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#f0f0f0;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="shadow">
+                                <feDropShadow dx="0" dy="10" stdDeviation="15" flood-opacity="0.5"/>
+                            </filter>
+                        </defs>
+                        <rect x="50" y="50" width="200" height="300" fill="url(#cardGrad)" rx="15" filter="url(#shadow)"/>
+                        <rect x="70" y="70" width="160" height="80" fill="#e63946" rx="8"/>
+                        <circle cx="150" cy="190" r="45" fill="#ddd"/>
+                        <circle cx="150" cy="190" r="40" fill="#bbb"/>
+                        <rect x="90" y="250" width="120" height="12" fill="#ddd" rx="6"/>
+                        <rect x="90" y="270" width="100" height="10" fill="#ddd" rx="5"/>
+                        <rect x="90" y="290" width="80" height="10" fill="#ddd" rx="5"/>
+                        <path d="M 150 30 L 150 50" stroke="#666" stroke-width="3"/>
+                        <circle cx="150" cy="25" r="8" fill="#666"/>
+                    </svg>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="hero-slide slide-2">
+                <div class="hero-content">
+                    <div class="hero-subtitle" style="color: #fff;">SPECIAL OFFER</div>
+                    <div class="hero-title" style="color: #fff;">50% OFF</div>
+                    <p class="hero-description" style="color: #fff; font-size: 1.5rem;">
+                        Limited time discount on all printing services
+                    </p>
+                </div>
+                <div class="hero-image">
+                    <svg width="300" height="400" viewBox="0 0 300 400">
+                        <defs>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <circle cx="150" cy="200" r="120" fill="#fff" filter="url(#glow)"/>
+                        <text x="150" y="190" font-size="50" font-weight="bold" fill="#f5576c" text-anchor="middle">50%</text>
+                        <text x="150" y="230" font-size="30" font-weight="bold" fill="#f5576c" text-anchor="middle">OFF</text>
+                        <path d="M 80 300 Q 150 280 220 300" stroke="#fff" stroke-width="4" fill="none"/>
+                        <circle cx="100" cy="310" r="8" fill="#fff"/>
+                        <circle cx="150" cy="305" r="8" fill="#fff"/>
+                        <circle cx="200" cy="310" r="8" fill="#fff"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">
+                We provide comprehensive solutions tailored to meet your unique needs, ensuring quality and excellence at every step.
+            </p>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <defs>
+                                    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#fef5e7;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#f9e79f;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#bg1)"/>
+                                <rect x="50" y="50" width="150" height="200" fill="#fff" stroke="#e63946" stroke-width="4" rx="10"/>
+                                <rect x="60" y="60" width="130" height="50" fill="#e63946" rx="5"/>
+                                <circle cx="125" cy="130" r="35" fill="#ddd"/>
+                                <rect x="70" y="180" width="110" height="10" fill="#e63946" rx="5"/>
+                                <rect x="70" y="200" width="90" height="8" fill="#ddd" rx="4"/>
+                                <rect x="70" y="220" width="70" height="8" fill="#ddd" rx="4"/>
+                                <rect x="220" y="80" width="130" height="140" fill="#e63946" rx="10"/>
+                                <text x="285" y="160" text-anchor="middle" fill="#fff" font-size="40" font-weight="bold">ID</text>
+                                <path d="M 125 35 L 125 50" stroke="#999" stroke-width="4"/>
+                                <circle cx="125" cy="30" r="10" fill="#999"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">ID Card Service</h3>
+                        <button class="service-btn">Find Out More</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <defs>
+                                    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ebf5fb;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#d6eaf8;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#bg2)"/>
+                                <!-- T-shirt -->
+                                <path d="M 50 100 L 70 120 L 70 180 L 130 180 L 130 120 L 150 100 L 140 80 Q 100 70 60 80 Z" fill="#4a9eff"/>
+                                <circle cx="100" cy="135" r="15" fill="#fff"/>
+                                <!-- Mug -->
+                                <ellipse cx="200" cy="180" rx="35" ry="10" fill="#bbb"/>
+                                <rect x="165" y="120" width="70" height="60" fill="#f5576c" rx="5"/>
+                                <ellipse cx="200" cy="120" rx="35" ry="10" fill="#e63946"/>
+                                <path d="M 235 135 Q 255 135 255 150 Q 255 165 235 165" stroke="#f5576c" stroke-width="6" fill="none"/>
+                                <!-- Cap -->
+                                <ellipse cx="320" cy="160" rx="50" ry="15" fill="#666"/>
+                                <path d="M 270 160 Q 320 120 370 160" fill="#ffd700"/>
+                                <circle cx="320" cy="135" r="8" fill="#fff"/>
+                                <text x="70" y="210" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">T-SHIRTS</text>
+                                <text x="200" y="210" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">MUGS</text>
+                                <text x="320" y="210" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">CAPS</text>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Print Service</h3>
+                        <button class="service-btn">Find Out More</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <svg width="100%" height="100%" viewBox="0 0 400 300">
+                                <defs>
+                                    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#fef5e7;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#fdebd0;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#bg3)"/>
+                                <!-- Photo frame -->
+                                <rect x="80" y="50" width="120" height="180" fill="#fff" stroke="#8b4513" stroke-width="6" rx="5"/>
+                                <rect x="95" y="65" width="90" height="120" fill="#ddd"/>
+                                <path d="M 95 185 L 140 150 L 185 185 Z" fill="#bbb"/>
+                                <circle cx="110" cy="85" r="8" fill="#ffd700"/>
+                                <!-- Wedding text with decorations -->
+                                <text x="280" y="100" text-anchor="middle" fill="#333" font-size="28" font-weight="bold">WEDDING</text>
+                                <path d="M 230 120 Q 280 135 330 120" stroke="#f5576c" stroke-width="4" fill="none"/>
+                                <path d="M 230 120 Q 280 105 330 120" stroke="#f5576c" stroke-width="4" fill="none"/>
+                                <!-- Rings -->
+                                <circle cx="250" cy="170" r="18" stroke="#ffd700" stroke-width="4" fill="none"/>
+                                <circle cx="280" cy="170" r="18" stroke="#ffd700" stroke-width="4" fill="none"/>
+                                <path d="M 262 160 L 268 160" stroke="#ffd700" stroke-width="4"/>
+                                <!-- Hearts -->
+                                <path d="M 310 160 Q 310 150 320 150 Q 330 150 330 160 Q 330 175 310 185 Q 290 175 290 160 Q 290 150 300 150 Q 310 150 310 160" fill="#f5576c"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Wedding And Graphics Service</h3>
+                        <button class="service-btn">Find Out More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <h2 class="section-title">The Executive Team</h2>
+            <div class="team-intro">
+                <p class="team-quote">There's nothing I really wanted to do in life that I wasn't able to get good at. That's my skill.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <svg width="220" height="220" viewBox="0 0 220 220">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#1e3a8a;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="220" height="220" fill="url(#grad1)"/>
+                                <circle cx="110" cy="80" r="35" fill="#2c3e50"/>
+                                <circle cx="110" cy="80" r="32" fill="#34495e"/>
+                                <ellipse cx="105" cy="78" rx="3" ry="5" fill="#fff"/>
+                                <ellipse cx="115" cy="78" rx="3" ry="5" fill="#fff"/>
+                                <path d="M 60 130 Q 110 150 160 130 L 160 220 L 60 220 Z" fill="#2c3e50"/>
+                                <rect x="85" y="150" width="50" height="70" fill="#34495e"/>
+                                <circle cx="95" cy="165" r="3" fill="#fff"/>
+                                <circle cx="95" cy="175" r="3" fill="#fff"/>
+                                <circle cx="95" cy="185" r="3" fill="#fff"/>
+                            </svg>
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Abhishek</div>
+                            <div class="member-role">Managing Director</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <svg width="220" height="220" viewBox="0 0 220 220">
+                                <defs>
+                                    <linearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#f5576c;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#c41e3a;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="220" height="220" fill="url(#grad2)"/>
+                                <circle cx="110" cy="80" r="35" fill="#2c3e50"/>
+                                <circle cx="110" cy="80" r="32" fill="#34495e"/>
+                                <ellipse cx="105" cy="78" rx="3" ry="5" fill="#fff"/>
+                                <ellipse cx="115" cy="78" rx="3" ry="5" fill="#fff"/>
+                                <path d="M 60 130 Q 110 150 160 130 L 160 220 L 60 220 Z" fill="#2c3e50"/>
+                                <rect x="85" y="150" width="50" height="70" fill="#e63946"/>
+                            </svg>
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Arif</div>
+                            <div class="member-role">Professional Video Editor</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <svg width="220" height="220" viewBox="0 0 220 220">
+                                <defs>
+                                    <linearGradient id="grad3" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#34495e;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#1a1a1a;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="220" height="220" fill="url(#grad3)"/>
+                                <circle cx="110" cy="80" r="35" fill="#2c3e50"/>
+                                <circle cx="110" cy="80" r="32" fill="#34495e"/>
+                                <ellipse cx="105" cy="78" rx="3" ry="5" fill="#fff"/>
+                                <ellipse cx="115" cy="78" rx="3" ry="5" fill="#fff"/>
+                                <path d="M 60 130 Q 110 150 160 130 L 160 220 L 60 220 Z" fill="#1a1a1a"/>
+                                <rect x="85" y="150" width="50" height="70" fill="#2c3e50"/>
+                            </svg>
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Manjunatha</div>
+                            <div class="member-role">Graphic Designer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <svg width="220" height="220" viewBox="0 0 220 220">
+                                <defs>
+                                    <linearGradient id="grad4" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#16a085;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#0e6655;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="220" height="220" fill="url(#grad4)"/>
+                                <circle cx="110" cy="80" r="35" fill="#2c3e50"/>
+                                <circle cx="110" cy="80" r="32" fill="#34495e"/>
+                                <ellipse cx="105" cy="78" rx="3" ry="5" fill="#fff"/>
+                                <ellipse cx="115" cy="78" rx="3" ry="5" fill="#fff"/>
+                                <path d="M 60 130 Q 110 150 160 130 L 160 220 L 60 220 Z" fill="#e8f5e9"/>
+                                <rect x="85" y="150" width="50" height="70" fill="#16a085"/>
+                            </svg>
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">Mamatha P</div>
+                            <div class="member-role">Service Executive</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-form">
+                <h2>Contact us</h2>
+                <p>For further questions, including partnership opportunities contact using our contact form.</p>
+                <form id="contactForm">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="tel" class="form-control" placeholder="Phone Number" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <textarea class="form-control" placeholder="Describe your problem in at least 250 characters" required></textarea>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="submit-btn"><span>Send Message</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section class="branches-section" id="branches">
+        <div class="container">
+            <h2 class="section-title">Our Branches</h2>
+            <p class="section-subtitle">
+                Discover a network of branches dedicated to delivering exceptional service, unmatched expertise, and personalized solutions—bringing us closer to you wherever you are.
+            </p>
+            <div class="branch-card">
+                <h3 class="branch-title">Head Office & Factory</h3>
+                <div class="branch-info">
+                    Opp Purasabhe Bus Stand, Shivaprasad Complex,<br>
+                    1st Floor, Sandur<br>
+                    Sandur Ballari, Karnataka India<br>
+                    <strong>Phone Number : 9901200102 / 9743885524</strong><br>
+                    <strong>Email : Office@Jashchar.Com</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="footer-brand">Jashchar</div>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Company</h5>
+                    <a href="#" class="footer-link">About Us</a>
+                </div>
+                <div class="col-md-4">
+                    <h5>Legal</h5>
+                    <a href="#" class="footer-link">Terms & Conditions</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Hero Slider
+        let currentSlide = 0;
+        const slider = document.getElementById('heroSlider');
+        const dots = document.querySelectorAll('.dot');
+
+        function goToSlide(n) {
+            currentSlide = n;
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Auto-slide with pause on hover
+        let slideInterval = setInterval(autoSlide, 5000);
+
+        function autoSlide() {
+            currentSlide = (currentSlide + 1) % 2;
+            goToSlide(currentSlide);
+        }
+
+        document.querySelector('.hero-section').addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+
+        document.querySelector('.hero-section').addEventListener('mouseleave', () => {
+            slideInterval = setInterval(autoSlide, 5000);
+        });
+
+        // Form submission with animation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.submit-btn');
+            btn.innerHTML = '<span><i class="fas fa-check"></i> Message Sent!</span>';
+            btn.style.background = '#16a085';
+            setTimeout(() => {
+                this.reset();
+                btn.innerHTML = '<span>Send Message</span>';
+                btn.style.background = '#1a1a1a';
+            }, 3000);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Service cards hover effect
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+        });
+
+        // Add entrance animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.8s ease-out';
+            observer.observe(card);
+        });
+
+        // Interactive button ripple effect
+        document.querySelectorAll('.service-btn, .submit-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
